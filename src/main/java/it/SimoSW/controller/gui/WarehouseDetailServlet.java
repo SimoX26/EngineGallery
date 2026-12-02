@@ -11,9 +11,14 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.Optional;
+import java.util.regex.Pattern;
 
 @WebServlet("/warehouse/detail")
 public class WarehouseDetailServlet extends HttpServlet {
+
+    private static final Pattern CATALOG_APPLICATIONS = Pattern.compile(
+            "(?:^|\\. |\\R)Applicazioni da catalogo: (.+?)"
+                    + "(?=\\. (?:Fonte:|Codici motore associati alla sola lettura candidata:)|\\R|$)");
 
     private WarehouseController warehouseController;
 
@@ -37,9 +42,13 @@ public class WarehouseDetailServlet extends HttpServlet {
             return;
         }
 
-        request.setAttribute("item", itemOpt.get());
-        if (itemOpt.get().getDetails() != null && itemOpt.get().getDetails().getLotCode() != null) {
-            String lotCode = itemOpt.get().getDetails().getLotCode();
+        WarehouseItem item = itemOpt.get();
+        request.setAttribute("item", item);
+        if (item.getDetails() != null) {
+            request.setAttribute("compatibleVehicles", extractCatalogApplications(item.getDetails().getTechnicalNotes()));
+        }
+        if (item.getDetails() != null && item.getDetails().getLotCode() != null) {
+            String lotCode = item.getDetails().getLotCode();
             request.setAttribute("lotItems", warehouseController.getAllItems().stream()
                     .filter(other -> !other.getId().equals(itemId) && other.getDetails() != null
                             && lotCode.equalsIgnoreCase(other.getDetails().getLotCode()))
@@ -48,6 +57,14 @@ public class WarehouseDetailServlet extends HttpServlet {
         request.setAttribute("itemImages", warehouseController.findImagesByItemId(itemId));
         request.setAttribute("updated", "1".equals(request.getParameter("updated")));
         request.getRequestDispatcher("/WEB-INF/views/warehouse/warehouse-detail.jsp").forward(request, response);
+    }
+
+    private static String extractCatalogApplications(String technicalNotes) {
+        if (technicalNotes == null) {
+            return "";
+        }
+        var matches = CATALOG_APPLICATIONS.matcher(technicalNotes);
+        return matches.find() ? matches.group(1).strip() : "";
     }
 
     private Long parseId(String value) {

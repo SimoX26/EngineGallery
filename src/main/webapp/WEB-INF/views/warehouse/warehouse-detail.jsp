@@ -44,8 +44,33 @@
         </div></div>
         <header class="record-detail-heading mb-4">
             <div class="record-detail-kicker">Articolo di magazzino</div>
-            <h1 class="record-detail-title"><c:out value="${item.name}" default="Articolo"/></h1>
-            <p class="record-detail-subtitle mb-0">Codice <c:out value="${item.sku}" default="—"/></p>
+            <h1 class="record-detail-title">Compatibilità</h1>
+            <dl class="engine-detail-list record-detail-facts mt-2 mb-0">
+                <dt>Modelli auto</dt>
+                <dd>
+                    <c:choose>
+                        <c:when test="${not empty compatibleVehicles}"><c:out value="${compatibleVehicles}"/></c:when>
+                        <c:otherwise>Modelli non documentati</c:otherwise>
+                    </c:choose>
+                </dd>
+
+                <c:if test="${not empty item.details.compatibilities}">
+                    <dt>Codici motore compatibili</dt>
+                    <dd>
+                        <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
+                            <c:forEach var="compatibility" items="${item.details.compatibilities}">
+                                <li class="rounded border px-2 py-1">
+                                    <c:out value="${compatibility.engineCode}"/>
+                                    <small class="fw-normal">(${compatibility.verified ? 'verificata' : 'da verificare'})</small>
+                                </li>
+                            </c:forEach>
+                        </ul>
+                    </dd>
+                </c:if>
+
+                <dt>Codice ricambio</dt>
+                <dd><c:out value="${item.sku}" default="—"/></dd>
+            </dl>
         </header>
         <div class="engine-detail-section record-detail-panel">
             <h2 class="mb-3">Dettagli articolo</h2>
@@ -62,9 +87,6 @@
 
                 <dt>Nome:</dt>
                 <dd><c:out value="${item.name}" default="—" /></dd>
-
-                <dt>Codice:</dt>
-                <dd><c:out value="${item.sku}" default="—" /></dd>
 
                 <dt>Disponibilità:</dt>
                 <dd class="record-detail-quantity"><c:out value="${item.quantity}" default="—" /></dd>
@@ -100,9 +122,6 @@
                     <dt>Stato del collaudo:</dt><dd><c:out value="${item.details.testStatus}" default="—"/></dd>
                     <dt>Stato della revisione:</dt><dd><c:out value="${item.details.revisionStatus}" default="—"/></dd>
                 </c:if>
-
-                <dt>Motori compatibili:</dt>
-                <dd><c:forEach var="compatibility" items="${item.details.compatibilities}" varStatus="status"><c:if test="${!status.first}">, </c:if><c:out value="${compatibility.engineCode}"/> (${compatibility.verified ? 'verificata' : 'da verificare'})</c:forEach></dd>
 
                 <dt>Note:</dt>
                 <dd class="record-detail-notes"><c:out value="${item.notes}" default="—" /></dd>
