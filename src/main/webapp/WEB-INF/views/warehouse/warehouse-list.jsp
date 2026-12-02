@@ -13,7 +13,7 @@
     <title>Engine Gallery • Magazzino</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/style.css?v=42">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/style.css?v=43">
 </head>
 
 <body>
@@ -142,13 +142,18 @@
                              alt="Anteprima di ${fn:escapeXml(item.name)}" loading="lazy">
                     </c:when>
                     <c:otherwise>
-                        <div class="engine-image engine-image-empty record-list-card__media d-flex align-items-center justify-content-center">
-                            <span class="engine-image-empty-label">MAG</span>
+                        <div class="record-list-card__media warehouse-preview-image--list warehouse-preview-empty--list d-flex align-items-center justify-content-center text-center">
+                            Foto non disponibile
                         </div>
                     </c:otherwise>
                 </c:choose>
                 <div class="engine-list-row__body record-list-card__content">
-                    <div class="record-card__eyebrow"><c:out value="${item.details.department}" default="Magazzino"/> · <c:out value="${item.details.categoryName}" default="${item.componentType.label}"/> · Codice <c:out value="${item.sku}" default="non disponibile" /></div>
+                    <div class="record-card__eyebrow">
+                        <c:out value="${item.details.department}" default="Magazzino"/> · <c:out value="${item.details.categoryName}" default="${item.componentType.label}"/>
+                        <c:if test="${empty item.sku or not fn:containsIgnoreCase(item.name, item.sku)}">
+                            · Codice <c:out value="${item.sku}" default="non disponibile"/>
+                        </c:if>
+                    </div>
                     <div class="engine-list-row__main record-card__title"><c:out value="${item.name}" /></div>
                     <div class="record-card__facts">
                         <span class="record-card__fact"><strong>Quantità</strong> <c:out value="${item.quantity}" /></span>
@@ -183,13 +188,18 @@
                                  alt="Anteprima di ${fn:escapeXml(item.name)}" loading="lazy">
                         </c:when>
                         <c:otherwise>
-                            <div class="record-card__visual record-card__visual--warehouse" aria-hidden="true">
-                                <span>MAG</span>
+                            <div class="record-card__visual record-card__visual--warehouse">
+                                <span>Foto non disponibile</span>
                             </div>
                         </c:otherwise>
                     </c:choose>
                     <div class="record-card__body">
-                        <div class="record-card__eyebrow"><c:out value="${item.details.department}" default="Magazzino"/> · <c:out value="${item.details.categoryName}" default="${item.componentType.label}"/> · Codice <c:out value="${item.sku}" default="non disponibile" /></div>
+                        <div class="record-card__eyebrow">
+                            <c:out value="${item.details.department}" default="Magazzino"/> · <c:out value="${item.details.categoryName}" default="${item.componentType.label}"/>
+                            <c:if test="${empty item.sku or not fn:containsIgnoreCase(item.name, item.sku)}">
+                                · Codice <c:out value="${item.sku}" default="non disponibile"/>
+                            </c:if>
+                        </div>
                         <div class="record-card__title"><c:out value="${item.name}" /></div>
                         <div class="record-card__facts">
                             <span class="record-card__fact"><strong>Quantità</strong> <c:out value="${item.quantity}" /></span>

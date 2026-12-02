@@ -3716,17 +3716,14 @@ body.modal-open {
 }
 
 .record-card__visual--warehouse span {
-    width: 3.4rem;
-    height: 3.4rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    max-width: 90%;
+    padding: 0.6rem 0.85rem;
+    text-align: center;
     border: 1px solid var(--status-waiting-border);
     border-radius: 1rem;
     background: var(--bg-card);
     font-size: 0.82rem;
     font-weight: 800;
-    letter-spacing: 0.08em;
     box-shadow: var(--shadow-soft);
 }
 
@@ -3780,6 +3777,16 @@ body.modal-open {
 
 .warehouse-preview-image--list {
     border: 1px solid var(--border-soft);
+}
+
+.warehouse-preview-empty--list {
+    padding: 0.15rem;
+    background: var(--bg-main);
+    color: var(--text-muted);
+    font-size: 0.625rem;
+    font-weight: 600;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
 }
 
 .record-list-card,
