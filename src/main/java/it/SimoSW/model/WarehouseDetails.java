@@ -1,8 +1,13 @@
 package it.SimoSW.model;
 
 import java.util.List;
+import java.util.regex.Pattern;
 
 public class WarehouseDetails {
+    private static final Pattern CATALOG_APPLICATIONS = Pattern.compile(
+            "(?:^|\\. |\\R)Applicazioni da catalogo: (.+?)"
+                    + "(?=\\. (?:Fonte:|Codici motore associati alla sola lettura candidata:)|\\R|$)");
+
     private final Long categoryId;
     private final String manufacturer;
     private final String oeCode;
@@ -49,6 +54,13 @@ public class WarehouseDetails {
     public String getLotCode() { return lotCode; }
     public String getSourceEngineCode() { return sourceEngineCode; }
     public String getTechnicalNotes() { return technicalNotes; }
+    public String getCompatibleVehicles() {
+        if (technicalNotes == null) {
+            return "";
+        }
+        var matches = CATALOG_APPLICATIONS.matcher(technicalNotes);
+        return matches.find() ? matches.group(1).strip() : "";
+    }
     public String getManufacturerCode() { return manufacturerCode; }
     public String getCalibrationCode() { return calibrationCode; }
     public String getSourceCylinder() { return sourceCylinder; }

@@ -49,7 +49,7 @@
                 <dt>Modelli auto</dt>
                 <dd>
                     <c:choose>
-                        <c:when test="${not empty compatibleVehicles}"><c:out value="${compatibleVehicles}"/></c:when>
+                        <c:when test="${not empty item.details.compatibleVehicles}"><c:out value="${item.details.compatibleVehicles}"/></c:when>
                         <c:otherwise>Modelli non documentati</c:otherwise>
                     </c:choose>
                 </dd>

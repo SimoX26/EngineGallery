@@ -35,6 +35,7 @@ public class WarehouseListServlet extends HttpServlet {
             WarehouseComponentType selectedComponentType = WarehouseComponentType.fromValue(componentTypeParam).orElse(null);
             String department = request.getParameter("department");
             String categoryId = request.getParameter("categoryId");
+            String compatibleVehicle = request.getParameter("compatibleVehicle");
             items = items.stream().filter(item ->
                     (selectedComponentType == null || item.getComponentType() == selectedComponentType)
                     && matches(item.getDetails() == null ? null : item.getDetails().getDepartment(), department, true)
@@ -45,6 +46,8 @@ public class WarehouseListServlet extends HttpServlet {
                     && matches(item.getDetails() == null ? null : item.getDetails().getCondition(), request.getParameter("condition"), false)
                     && matches(item.getLocation(), request.getParameter("location"), false)
                     && matches(item.getDetails() == null ? null : item.getDetails().getLotCode(), request.getParameter("lotCode"), false)
+                    && (blank(compatibleVehicle) || item.getDetails() != null
+                        && matches(item.getDetails().getCompatibleVehicles(), compatibleVehicle, false))
                     && matchesEngine(item, request.getParameter("engineCode"))
             ).toList();
             request.setAttribute("items", items);

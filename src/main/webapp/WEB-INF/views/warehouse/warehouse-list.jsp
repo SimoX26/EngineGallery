@@ -29,7 +29,7 @@
             <input type="search"
                    id="warehouseKeywordSearch"
                    class="form-control"
-                   placeholder="cerca..."
+                   placeholder="Marca, modello o codice ricambio"
                    value="<c:out value='${param.keyword}'/>">
             <div class="warehouse-quick-filters mt-3" aria-label="Filtra per reparto">
                 <button type="button" class="warehouse-quick-filter ${empty param.department ? 'is-active' : ''}" data-department-filter="">Tutti</button>
@@ -61,6 +61,7 @@
                                         <c:forEach var="category" items="${categories}"><option value="${category.id}" ${param.categoryId == category.id ? 'selected' : ''}><c:out value="${category.department}"/> · <c:out value="${category.name}"/></option></c:forEach>
                                     </select></div>
                                 <div class="col-12 col-sm-6"><label class="form-label small mb-1" for="warehouseFilterManufacturer">Produttore</label><input id="warehouseFilterManufacturer" class="form-control" name="manufacturer" value="<c:out value='${param.manufacturer}'/>"></div>
+                                <div class="col-12 col-sm-6"><label class="form-label small mb-1" for="warehouseFilterVehicle">Auto compatibile</label><input type="search" id="warehouseFilterVehicle" class="form-control" name="compatibleVehicle" value="<c:out value='${param.compatibleVehicle}'/>"></div>
                                 <div class="col-12 col-sm-6"><label class="form-label small mb-1" for="warehouseFilterSku">Codice ricambio</label><input id="warehouseFilterSku" class="form-control" name="sku" value="<c:out value='${param.sku}'/>"></div>
                                 <div class="col-12 col-sm-6"><label class="form-label small mb-1" for="warehouseFilterEngine">Codice motore</label><input id="warehouseFilterEngine" class="form-control" name="engineCode" value="<c:out value='${param.engineCode}'/>"></div>
                                 <div class="col-12 col-sm-6"><label class="form-label small mb-1" for="warehouseFilterCondition">Condizione</label><input id="warehouseFilterCondition" class="form-control" name="condition" value="<c:out value='${param.condition}'/>"></div>
