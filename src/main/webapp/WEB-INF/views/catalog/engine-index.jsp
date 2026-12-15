@@ -114,24 +114,24 @@
                 </div>
                 <form id="engineIndexPrintForm" action="${indexUrl}/pdf" method="get" data-no-loading-overlay="true">
                     <label class="form-check mb-3">
-                        <input class="form-check-input" type="checkbox" name="all" value="true" checked>
+                        <input class="form-check-input" type="checkbox" name="all" value="true">
                         <span class="form-check-label">Stampa l’intero indice</span>
                     </label>
                     <div class="row g-2 mb-2">
                         <div class="col-sm-6">
                             <label for="engineIndexMin" class="form-label">Diametro minimo (mm)</label>
-                            <input class="form-control" name="min" id="engineIndexMin" inputmode="decimal" maxlength="30" disabled>
+                            <input class="form-control" name="min" id="engineIndexMin" inputmode="decimal" maxlength="30">
                         </div>
                         <div class="col-sm-6">
                             <label for="engineIndexMax" class="form-label">Diametro massimo (mm)</label>
-                            <input class="form-control" name="max" id="engineIndexMax" inputmode="decimal" maxlength="30" disabled>
+                            <input class="form-control" name="max" id="engineIndexMax" inputmode="decimal" maxlength="30">
                         </div>
                     </div>
                     <p class="form-text mt-0">Estremi inclusi. Lascia un estremo vuoto per omettere il relativo limite.</p>
                     <label for="engineIndexPrintLayout" class="form-label">Impaginazione A4</label>
                     <select class="form-select" name="layout" id="engineIndexPrintLayout">
                         <option value="multiple">Più pagine</option>
-                        <option value="single">Una sola pagina</option>
+                        <option value="single" selected>Una sola pagina</option>
                     </select>
                     <p class="my-3 fw-semibold" id="engineIndexPrintCount" role="status"></p>
                     <div id="engineIndexPrintError" class="alert alert-danger" role="alert" hidden></div>
