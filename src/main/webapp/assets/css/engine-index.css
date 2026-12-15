@@ -1,0 +1,123 @@
+.engine-index-page {
+    padding-top: clamp(1.25rem, 3vw, 2rem);
+    padding-bottom: 4rem;
+}
+
+.engine-index-layout {
+    display: grid;
+    gap: 1.25rem;
+    align-items: start;
+}
+
+.engine-index-list {
+    min-width: 0;
+}
+
+.engine-index-list .search-panel-compact .form-label {
+    display: block;
+}
+
+.engine-index-editor {
+    grid-row: 1;
+}
+
+@media (min-width: 1200px) {
+    .engine-index-layout {
+        grid-template-columns: minmax(0, 1fr) clamp(15rem, 19vw, 19rem);
+    }
+
+    .engine-index-editor {
+        grid-column: 2;
+    }
+}
+
+.engine-index-table-container {
+    padding: .5rem;
+}
+
+.engine-index-table {
+    min-width: 44rem;
+}
+
+.engine-index-page .table {
+    --bs-table-bg: var(--bg-card);
+    --bs-table-color: var(--text-main);
+    --bs-table-hover-color: var(--text-main);
+    --bs-table-hover-bg: var(--input-bg-focus);
+    --bs-table-border-color: var(--border-soft);
+}
+
+.engine-index-page thead th {
+    background: var(--input-bg-focus);
+    vertical-align: middle;
+}
+
+.engine-index-table th:nth-child(2),
+.engine-index-table th:nth-child(5) {
+    width: 25%;
+}
+
+.engine-index-values {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.engine-index-printer {
+    position: relative;
+    width: 1.14em;
+    height: .66em;
+    margin-block: .3em;
+    border: 1.5px solid currentColor;
+    border-radius: .16em;
+}
+
+.engine-index-printer::before,
+.engine-index-printer::after {
+    position: absolute;
+    left: 18%;
+    width: 64%;
+    height: .32em;
+    border: 1.5px solid currentColor;
+    content: "";
+}
+
+.engine-index-printer::before {
+    bottom: 100%;
+    border-bottom: 0;
+    border-radius: .08em .08em 0 0;
+}
+
+.engine-index-printer::after {
+    top: 72%;
+    background: var(--action-success-bg);
+    border-radius: 0 0 .08em .08em;
+}
+
+.engine-index-dialog {
+    position: fixed;
+    width: min(94vw, 36rem);
+    max-height: 92dvh;
+    margin: auto;
+    overflow: auto;
+}
+
+.engine-index-dialog:not([open]),
+.engine-index-page [hidden] {
+    display: none !important;
+}
+
+.engine-index-dialog::backdrop {
+    background: rgba(15, 23, 42, .6);
+}
+
+.engine-index-dialog:has(.engine-index-pdf:not([hidden])) {
+    width: min(94vw, 68rem);
+}
+
+.engine-index-pdf {
+    display: block;
+    width: 100%;
+    height: 55dvh;
+    margin-top: 1rem;
+    border: 1px solid var(--border-soft);
+}

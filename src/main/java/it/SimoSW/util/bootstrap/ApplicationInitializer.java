@@ -19,6 +19,7 @@ public class ApplicationInitializer {
     private final HydraulicTestController hydraulicTestController;
     private final UserActivityLogController userActivityLogController;
     private final CatalogController catalogController;
+    private final EngineIndexController engineIndexController;
     private final WorkshopMaintenanceController workshopMaintenanceController;
     private final VehicleController vehicleController;
     private final ReadyDeliveryController readyDeliveryController;
@@ -68,6 +69,7 @@ public class ApplicationInitializer {
         this.hydraulicTestController = new HydraulicTestController(hydraulicTestDAO);
         this.userActivityLogController = new UserActivityLogController(userActivityLogDAO);
         this.catalogController = new CatalogController(catalogItemDAO);
+        this.engineIndexController = new EngineIndexController(new DatabaseEngineIndexDAO());
         this.workshopMaintenanceController = new WorkshopMaintenanceController(workshopMaintenanceDAO);
         this.vehicleController = new VehicleController(vehicleDAO);
         this.readyDeliveryController = new ReadyDeliveryController(readyDeliveryDAO);
@@ -104,6 +106,10 @@ public class ApplicationInitializer {
 
     public CatalogController getCatalogController() {
         return catalogController;
+    }
+
+    public EngineIndexController getEngineIndexController() {
+        return engineIndexController;
     }
 
     public WorkshopMaintenanceController getWorkshopMaintenanceController() { return workshopMaintenanceController; }

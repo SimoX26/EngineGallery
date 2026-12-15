@@ -38,6 +38,9 @@
             </div>
 
             <div class="page-header-actions page-header-actions--add">
+                <a href="${pageContext.request.contextPath}/catalog/engine-index" class="btn btn-sm btn-outline-primary">
+                    Indice motori
+                </a>
                 <a href="<%= request.getContextPath() %>/catalog/add" class="btn btn-sm btn-add-plus">
                     Aggiungi +
                 </a>
