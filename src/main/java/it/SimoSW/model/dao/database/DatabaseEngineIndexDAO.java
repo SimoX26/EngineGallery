@@ -15,8 +15,26 @@ import java.sql.SQLException;
 import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class DatabaseEngineIndexDAO implements EngineIndexDAO {
+
+    @Override
+    public Optional<EngineIndexEntry> findById(long id) {
+        String sql = "SELECT id, cylinder_diameter_mm, engine_model, displacement_cc, valve_count, engine_code FROM engine_index_entries WHERE id = ?";
+        try (Connection connection = openConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setLong(1, id);
+            try (ResultSet row = statement.executeQuery()) {
+                if (!row.next()) return Optional.empty();
+                return Optional.of(new EngineIndexEntry(row.getLong("id"), new Values(
+                        row.getBigDecimal("cylinder_diameter_mm"), row.getString("engine_model"),
+                        row.getObject("displacement_cc", Integer.class),
+                        row.getObject("valve_count", Integer.class), row.getString("engine_code"))));
+            }
+        } catch (SQLException ex) {
+            throw databaseError(ex);
+        }
+    }
 
     private static final String INSERT = """
             INSERT INTO engine_index_entries

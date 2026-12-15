@@ -13,9 +13,9 @@
     <link rel="apple-touch-icon" sizes="180x180" href="${pageContext.request.contextPath}/assets/img/apple-touch-icon.png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/style.css?v=39">
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/engine-index.css?v=4">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/engine-index.css?v=5">
     <script src="${pageContext.request.contextPath}/assets/js/live-search.js" defer></script>
-    <script src="${pageContext.request.contextPath}/assets/js/engine-index.js?v=3" defer></script>
+    <script src="${pageContext.request.contextPath}/assets/js/engine-index.js?v=5" defer></script>
 </head>
 <body>
 

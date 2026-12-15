@@ -219,6 +219,28 @@ CREATE TABLE engine_index_entries (
     CONSTRAINT chk_engine_index_valves CHECK (valve_count > 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+CREATE TABLE engine_index_documents (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    engine_index_id BIGINT NOT NULL,
+    filename VARCHAR(255) NOT NULL,
+    content LONGBLOB NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_engine_index_documents_entry (engine_index_id, id),
+    CONSTRAINT fk_engine_index_documents_entry FOREIGN KEY (engine_index_id)
+        REFERENCES engine_index_entries(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE engine_index_prices (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    engine_index_id BIGINT NOT NULL,
+    work_description VARCHAR(200) NOT NULL,
+    price_eur DECIMAL(10,2) NOT NULL,
+    INDEX idx_engine_index_prices_entry (engine_index_id, id),
+    CONSTRAINT fk_engine_index_prices_entry FOREIGN KEY (engine_index_id)
+        REFERENCES engine_index_entries(id) ON DELETE CASCADE,
+    CONSTRAINT chk_engine_index_price_nonnegative CHECK (price_eur >= 0)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 CREATE TABLE vehicles (
     id BIGINT PRIMARY KEY AUTO_INCREMENT,
     plate VARCHAR(20) NOT NULL UNIQUE,

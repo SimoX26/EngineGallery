@@ -6,6 +6,7 @@ import it.SimoSW.model.dao.EngineIndexDAO;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Optional;
 
 public class EngineIndexController {
     private final EngineIndexDAO dao;
@@ -20,6 +21,10 @@ public class EngineIndexController {
 
     public long count(DiameterRange range) {
         return dao.countInRange(range.min(), range.max());
+    }
+
+    public Optional<EngineIndexEntry> findById(long id) {
+        return id > 0 ? dao.findById(id) : Optional.empty();
     }
 
     public void create(Values values) {

@@ -100,13 +100,27 @@
             const columns = [diameter, v.engineModel, v.displacementCc, v.valveCount, v.engineCode];
             const row = document.createElement('tr');
             row.dataset.search = [...columns, diameter.replace(',', '.')].join(' ').replace(/\s+/g, ' ');
+            const detailUrl = base + '/documents?id=' + encodeURIComponent(entry.id);
+            row.className = 'engine-index-row';
+            row.addEventListener('click', (event) => {
+                if (!event.target.closest('a, button, input, select, textarea')) {
+                    window.location.href = detailUrl;
+                }
+            });
+            const diameterCell = cell('', 'fw-semibold text-center');
+            const detailLink = document.createElement('a');
+            detailLink.href = detailUrl;
+            detailLink.className = 'engine-index-detail-link';
+            detailLink.textContent = diameter;
+            detailLink.setAttribute('aria-label', 'Apri documenti del motore con diametro ' + diameter + ' mm');
+            diameterCell.append(detailLink);
             const actions = document.createElement('div');
             actions.className = 'd-flex justify-content-end gap-1';
             actions.append(rowButton('Modifica', 'btn-outline-primary', () => editEntry(entry)),
                 rowButton('Elimina', 'btn-outline-danger', () => deleteEntry(entry.id, diameter)));
             const actionCell = cell('');
             actionCell.append(actions);
-            row.append(cell(diameter, 'fw-semibold text-center'),
+            row.append(diameterCell,
                 cell(v.engineModel, 'engine-index-values'),
                 cell(v.displacementCc, 'text-center'), cell(v.valveCount, 'text-center'),
                 cell(v.engineCode, 'engine-index-values'), actionCell);
@@ -193,7 +207,8 @@
     }
 
     async function deleteEntry(id, diameter) {
-        if (mutationInProgress || !window.confirm('Eliminare il motore con diametro ' + diameter + ' mm?')) return;
+        if (mutationInProgress || !window.confirm('Eliminare il motore con diametro ' + diameter
+                + ' mm, il suo listino e tutti i suoi documenti?')) return;
         const params = new URLSearchParams({action: 'delete', id, csrfToken: csrf});
         await mutate(params, () => {
             if (fields.id.value === id) resetEditor();

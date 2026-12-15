@@ -199,3 +199,74 @@
     margin-top: 1rem;
     border: 1px solid var(--border-soft);
 }
+
+.engine-index-row {
+    cursor: pointer;
+}
+
+.engine-index-detail-link {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+.engine-index-detail-link:hover,
+.engine-index-detail-link:focus-visible {
+    color: inherit;
+    text-decoration-thickness: 2px;
+}
+
+.engine-index-document-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 1rem;
+    margin: 0;
+}
+
+.engine-index-document-details dt {
+    color: var(--text-muted);
+    font-size: .875rem;
+}
+
+.engine-index-document-details dd {
+    margin: .25rem 0 0;
+    overflow-wrap: anywhere;
+}
+
+.engine-index-document-layout {
+    display: grid;
+    gap: 1.25rem;
+    align-items: start;
+}
+
+@media (min-width: 992px) {
+    .engine-index-document-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem);
+    }
+}
+
+.engine-index-document-item {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    padding-inline: 0;
+}
+
+.engine-index-document-name {
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+.engine-index-price-table {
+    min-width: 35rem;
+}
+
+.engine-index-price-table th:nth-child(2) {
+    width: 10rem;
+}
+
+.engine-index-price-table th:nth-child(3) {
+    width: 12rem;
+}
