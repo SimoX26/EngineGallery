@@ -8,7 +8,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Engine Gallery • Catalogo • Indice motori</title>
+    <title>Engine Gallery • Catalogo</title>
     <link rel="icon" type="image/png" href="${pageContext.request.contextPath}/assets/ico/ICONA.png">
     <link rel="apple-touch-icon" sizes="180x180" href="${pageContext.request.contextPath}/assets/img/apple-touch-icon.png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -26,7 +26,7 @@
 
     <main class="container engine-index-page" data-index-url="${indexUrl}">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-            <h1 class="fw-bold mb-0">Indice motori</h1>
+            <h1 class="fw-bold mb-0">Catalogo</h1>
             <div class="d-flex flex-wrap gap-2">
                 <c:if test="${not empty catalogItems}">
                     <a href="${catalogItemsUrl}" class="btn btn-outline-primary">Voci del catalogo</a>
