@@ -16,7 +16,7 @@
     <link rel="icon" type="image/png" href="${pageContext.request.contextPath}/assets/ico/ICONA.png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/style.css?v=39">
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/engine-index.css?v=6">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/engine-index.css?v=7">
 </head>
 <body>
 <jsp:include page="/WEB-INF/views/includes/FAB.jsp"/>

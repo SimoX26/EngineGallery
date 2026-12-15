@@ -17,9 +17,12 @@
     display: block;
 }
 
+.engine-index-page .card {
+    box-shadow: var(--shadow-soft);
+}
+
 .engine-index-editor {
     grid-row: 1;
-    box-shadow: var(--shadow-soft);
 }
 
 @media (min-width: 1200px) {
@@ -60,6 +63,23 @@
 
 .engine-index-page .form-text {
     color: var(--text-muted);
+}
+
+.engine-index-page .form-control::file-selector-button {
+    color: var(--text-main);
+    background-color: var(--input-bg-focus);
+    border-color: var(--border-soft);
+}
+
+.engine-index-page .form-control:hover:not(:disabled)::file-selector-button {
+    color: var(--text-main);
+    background-color: var(--bg-main);
+}
+
+.engine-index-page .list-group-item {
+    color: var(--text-main);
+    background-color: var(--bg-card);
+    border-color: var(--border-soft);
 }
 
 .engine-index-page .form-control:disabled {
@@ -125,8 +145,7 @@
 }
 
 .engine-index-sort:hover {
-    text-decoration: underline;
-    text-underline-offset: .2em;
+    color: var(--text-muted);
 }
 
 .engine-index-table th:nth-child(2),
@@ -206,14 +225,23 @@
 
 .engine-index-detail-link {
     color: inherit;
-    text-decoration: underline;
-    text-underline-offset: .2em;
+    text-decoration: none;
 }
 
 .engine-index-detail-link:hover,
 .engine-index-detail-link:focus-visible {
     color: inherit;
-    text-decoration-thickness: 2px;
+    text-decoration: none;
+}
+
+.engine-index-detail-link:focus-visible {
+    outline: 2px solid var(--action-share-border);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+.engine-index-row:focus-within {
+    --bs-table-accent-bg: var(--input-bg-focus);
 }
 
 .engine-index-document-details {
