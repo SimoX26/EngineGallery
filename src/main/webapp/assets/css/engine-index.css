@@ -19,6 +19,7 @@
 
 .engine-index-editor {
     grid-row: 1;
+    box-shadow: var(--shadow-soft);
 }
 
 @media (min-width: 1200px) {
@@ -50,6 +51,82 @@
 .engine-index-page thead th {
     background: var(--input-bg-focus);
     vertical-align: middle;
+}
+
+.engine-index-page .card-body,
+.engine-index-dialog .card-body {
+    color: var(--text-main);
+}
+
+.engine-index-page .form-text {
+    color: var(--text-muted);
+}
+
+.engine-index-page .form-control:disabled {
+    background-color: var(--bg-main);
+    color: var(--text-muted);
+    opacity: 1;
+}
+
+.engine-index-page .form-select {
+    color-scheme: light;
+}
+
+[data-theme="dark"] .engine-index-page .form-select {
+    color-scheme: dark;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23e6ebf1' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+.engine-index-page .btn-outline-primary,
+.engine-index-page .btn-outline-secondary {
+    --bs-btn-color: var(--text-main);
+    --bs-btn-border-color: var(--border-soft);
+    --bs-btn-hover-color: var(--text-main);
+    --bs-btn-hover-bg: var(--input-bg-focus);
+    --bs-btn-hover-border-color: var(--text-muted);
+    --bs-btn-active-color: var(--text-main);
+    --bs-btn-active-bg: var(--input-bg-focus);
+    --bs-btn-active-border-color: var(--text-muted);
+}
+
+.engine-index-page .btn-outline-danger {
+    --bs-btn-color: var(--action-danger-outline-text);
+    --bs-btn-border-color: var(--action-danger-border);
+    --bs-btn-hover-color: var(--action-danger-text);
+    --bs-btn-hover-bg: var(--action-danger-bg);
+    --bs-btn-hover-border-color: var(--action-danger-border);
+    --bs-btn-active-color: var(--action-danger-text);
+    --bs-btn-active-bg: var(--action-danger-hover);
+    --bs-btn-active-border-color: var(--action-danger-border-hover);
+}
+
+.engine-index-page .btn:disabled {
+    opacity: 1;
+    color: var(--text-muted);
+    background-color: var(--bg-main);
+    border-color: var(--border-soft);
+}
+
+.engine-index-sort {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+}
+
+.engine-index-sort:focus-visible {
+    outline: 2px solid var(--action-share-border);
+    outline-offset: 3px;
+}
+
+.engine-index-sort:hover {
+    text-decoration: underline;
+    text-underline-offset: .2em;
 }
 
 .engine-index-table th:nth-child(2),
@@ -99,6 +176,7 @@
     max-height: 92dvh;
     margin: auto;
     overflow: auto;
+    box-shadow: var(--shadow-strong);
 }
 
 .engine-index-dialog:not([open]),

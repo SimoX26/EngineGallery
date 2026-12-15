@@ -13,9 +13,9 @@
     <link rel="apple-touch-icon" sizes="180x180" href="${pageContext.request.contextPath}/assets/img/apple-touch-icon.png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/style.css?v=39">
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/engine-index.css?v=2">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/engine-index.css?v=4">
     <script src="${pageContext.request.contextPath}/assets/js/live-search.js" defer></script>
-    <script src="${pageContext.request.contextPath}/assets/js/engine-index.js?v=2" defer></script>
+    <script src="${pageContext.request.contextPath}/assets/js/engine-index.js?v=3" defer></script>
 </head>
 <body>
 
@@ -53,11 +53,11 @@
                         <table class="table table-hover align-middle mb-0 engine-index-table" aria-label="Indice motori">
                             <thead>
                             <tr>
-                                <th scope="col">Diametro cilindro <span class="d-block">(mm)</span></th>
-                                <th scope="col">Modello motore</th>
-                                <th scope="col">Cilindrata <span class="d-block">(cm³)</span></th>
-                                <th scope="col">Numero valvole</th>
-                                <th scope="col">Codice motore</th>
+                                <th scope="col" aria-sort="ascending"><button type="button" class="engine-index-sort" data-sort="cylinderDiameterMm">Diametro cilindro (mm) <span aria-hidden="true">▲</span></button></th>
+                                <th scope="col" aria-sort="none"><button type="button" class="engine-index-sort" data-sort="engineModel">Modello motore <span aria-hidden="true"></span></button></th>
+                                <th scope="col" aria-sort="none"><button type="button" class="engine-index-sort" data-sort="displacementCc">Cilindrata (cm³) <span aria-hidden="true"></span></button></th>
+                                <th scope="col" aria-sort="none"><button type="button" class="engine-index-sort" data-sort="valveCount">Numero valvole <span aria-hidden="true"></span></button></th>
+                                <th scope="col" aria-sort="none"><button type="button" class="engine-index-sort" data-sort="engineCode">Codice motore <span aria-hidden="true"></span></button></th>
                                 <th scope="col" class="text-end">Azioni</th>
                             </tr>
                             </thead>

@@ -21,6 +21,11 @@
         useGrouping: false
     });
     let mutationInProgress = false;
+    let entries = [];
+    let sortKey = 'cylinderDiameterMm';
+    let sortDirection = 1;
+    const sortButtons = page.querySelectorAll('.engine-index-sort');
+    const textCollator = new Intl.Collator('it', {sensitivity: 'base', numeric: true});
 
     const emptyState = get('engineIndexEmpty');
     const liveSearch = window.EngineGalleryLiveSearch.init({
@@ -79,9 +84,17 @@
         return button;
     }
 
-    function renderEntries(entries) {
+    function renderEntries() {
         const fragment = document.createDocumentFragment();
-        for (const entry of entries) {
+        const sortedEntries = [...entries].sort((first, second) => {
+            const a = first.values[sortKey];
+            const b = second.values[sortKey];
+            if (a == null || a === '') return b == null || b === '' ? 0 : 1;
+            if (b == null || b === '') return -1;
+            const comparison = typeof a === 'number' ? a - b : textCollator.compare(a, b);
+            return comparison * sortDirection;
+        });
+        for (const entry of sortedEntries) {
             const v = entry.values;
             const diameter = diameterFormat.format(v.cylinderDiameterMm);
             const columns = [diameter, v.engineModel, v.displacementCc, v.valveCount, v.engineCode];
@@ -103,11 +116,30 @@
         liveSearch.apply();
     }
 
+    sortButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+            if (sortKey === button.dataset.sort) {
+                sortDirection *= -1;
+            } else {
+                sortKey = button.dataset.sort;
+                sortDirection = 1;
+            }
+            sortButtons.forEach((header) => {
+                const active = header.dataset.sort === sortKey;
+                header.parentElement.setAttribute('aria-sort', active
+                    ? (sortDirection === 1 ? 'ascending' : 'descending') : 'none');
+                header.querySelector('span').textContent = active ? (sortDirection === 1 ? '▲' : '▼') : '';
+            });
+            renderEntries();
+        });
+    });
+
     async function refreshEntries() {
         rows.setAttribute('aria-busy', 'true');
         show(pageError);
         try {
-            renderEntries(await json('/data'));
+            entries = await json('/data');
+            renderEntries();
         } catch (error) {
             show(pageError, 'Impossibile aggiornare la tabella. ' + error.message);
         } finally {
