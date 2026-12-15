@@ -56,7 +56,7 @@
 
         <div class="row mt-4">
             <div class="col-12 detail-actions d-flex justify-content-center">
-                <a href="<%= request.getContextPath() %>/catalog"
+                <a href="<%= request.getContextPath() %>/catalog/items"
                    class="btn engine-detail-action-btn engine-detail-action-btn--back">
                     Indietro
                 </a>

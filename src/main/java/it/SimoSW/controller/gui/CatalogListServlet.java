@@ -12,7 +12,7 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 
-@WebServlet("/catalog")
+@WebServlet({"/catalog", "/catalog/items"})
 public class CatalogListServlet extends HttpServlet {
 
     private CatalogController catalogController;
@@ -27,13 +27,22 @@ public class CatalogListServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        boolean itemsPage = "/catalog/items".equals(request.getServletPath());
+        if (!itemsPage) {
+            response.setHeader("Cache-Control", "no-store");
+        }
         try {
             List<CatalogItem> catalogItems = catalogController.getAllItems();
             request.setAttribute("catalogItems", catalogItems);
         } catch (Exception ex) {
-            request.setAttribute("error", "Errore durante il caricamento del catalogo");
+            if (itemsPage) {
+                request.setAttribute("error", "Errore durante il caricamento del catalogo");
+            } else {
+                log("Errore durante il caricamento delle voci del catalogo", ex);
+            }
         }
 
-        request.getRequestDispatcher("/WEB-INF/views/catalog/catalog-list.jsp").forward(request, response);
+        String view = itemsPage ? "catalog-list.jsp" : "engine-index.jsp";
+        request.getRequestDispatcher("/WEB-INF/views/catalog/" + view).forward(request, response);
     }
 }

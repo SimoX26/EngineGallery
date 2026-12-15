@@ -9,7 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/png" href="<%= request.getContextPath() %>/assets/ico/ICONA.png">
     <link rel="apple-touch-icon" sizes="180x180" href="${pageContext.request.contextPath}/assets/img/apple-touch-icon.png">
-    <title>Engine Gallery • Catalogo</title>
+    <title>Engine Gallery • Voci del catalogo</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/css/style.css?v=39">
@@ -24,7 +24,7 @@
     <div class="container">
         <div class="page-header-with-search">
             <div class="page-header">
-                <h1>Catalogo</h1>
+                <h1>Voci del catalogo</h1>
             </div>
 
             <div class="search-panel-compact">
@@ -38,7 +38,7 @@
             </div>
 
             <div class="page-header-actions page-header-actions--add">
-                <a href="${pageContext.request.contextPath}/catalog/engine-index" class="btn btn-sm btn-outline-primary">
+                <a href="${pageContext.request.contextPath}/catalog" class="btn btn-sm btn-outline-primary">
                     Indice motori
                 </a>
                 <a href="<%= request.getContextPath() %>/catalog/add" class="btn btn-sm btn-add-plus">

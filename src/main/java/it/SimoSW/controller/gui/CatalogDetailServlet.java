@@ -29,13 +29,13 @@ public class CatalogDetailServlet extends HttpServlet {
             throws ServletException, IOException {
         Long catalogItemId = parseId(request.getParameter("id"));
         if (catalogItemId == null) {
-            response.sendRedirect(request.getContextPath() + "/catalog");
+            response.sendRedirect(request.getContextPath() + "/catalog/items");
             return;
         }
 
         Optional<CatalogItem> catalogItem = catalogController.findById(catalogItemId);
         if (catalogItem.isEmpty()) {
-            response.sendRedirect(request.getContextPath() + "/catalog");
+            response.sendRedirect(request.getContextPath() + "/catalog/items");
             return;
         }
 

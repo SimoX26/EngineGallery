@@ -2,13 +2,13 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
 <c:url var="indexUrl" value="/catalog/engine-index" />
-<c:url var="catalogUrl" value="/catalog" />
+<c:url var="catalogItemsUrl" value="/catalog/items" />
 <!DOCTYPE html>
 <html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Engine Gallery • Indice motori</title>
+    <title>Engine Gallery • Catalogo • Indice motori</title>
     <link rel="icon" type="image/png" href="${pageContext.request.contextPath}/assets/ico/ICONA.png">
     <link rel="apple-touch-icon" sizes="180x180" href="${pageContext.request.contextPath}/assets/img/apple-touch-icon.png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -25,10 +25,12 @@
     <jsp:include page="/WEB-INF/views/includes/nav-menu.jsp"/>
 
     <main class="container engine-index-page" data-index-url="${indexUrl}">
-        <a href="${catalogUrl}" class="d-inline-block mb-2">‹ Catalogo</a>
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
             <h1 class="fw-bold mb-0">Indice motori</h1>
             <div class="d-flex flex-wrap gap-2">
+                <c:if test="${not empty catalogItems}">
+                    <a href="${catalogItemsUrl}" class="btn btn-outline-primary">Voci del catalogo</a>
+                </c:if>
                 <button class="btn btn-save-action d-inline-flex align-items-center gap-2" type="button" id="engineIndexOpenPrint">
                     <span class="engine-index-printer" aria-hidden="true"></span>
                     Stampa indice

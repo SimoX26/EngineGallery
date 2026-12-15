@@ -8,7 +8,6 @@ import it.SimoSW.model.dao.EngineIndexDAO.DuplicateEntryException;
 import it.SimoSW.util.bootstrap.ApplicationInitializer;
 import it.SimoSW.util.catalog.EngineIndexPdf;
 
-import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
@@ -31,11 +30,11 @@ public class EngineIndexServlet extends HttpServlet {
     }
 
     @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
         String path = endpoint(request);
         response.setHeader("Cache-Control", "no-store");
         if (path.isEmpty()) {
-            request.getRequestDispatcher("/WEB-INF/views/catalog/engine-index.jsp").forward(request, response);
+            response.sendRedirect(response.encodeRedirectURL(request.getContextPath() + "/catalog"));
             return;
         }
         try {
