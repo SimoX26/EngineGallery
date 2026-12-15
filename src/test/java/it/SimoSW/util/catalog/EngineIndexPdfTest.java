@@ -6,16 +6,55 @@ import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.pdmodel.common.PDRectangle;
 import org.apache.pdfbox.rendering.PDFRenderer;
 import org.apache.pdfbox.text.PDFTextStripper;
+import org.apache.pdfbox.text.TextPosition;
 import org.junit.jupiter.api.Test;
 
 import java.awt.Color;
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.ArrayList;
 import java.util.stream.IntStream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class EngineIndexPdfTest {
+
+    @Test
+    void longValuesRemainOnOneLineInBothPrintModes() throws Exception {
+        String model = "Modello lungo ".repeat(8).strip();
+        String code = "CODICE1234567890".repeat(50);
+        var entry = new EngineIndexEntry(1,
+                new Values(new BigDecimal("75.5"), model, 1500, 8, code));
+
+        for (boolean singlePage : List.of(true, false)) {
+            try (var pdf = Loader.loadPDF(EngineIndexPdf.generate(List.of(entry), singlePage))) {
+                List<TextPosition> positions = new ArrayList<>();
+                PDFTextStripper reader = new PDFTextStripper() {
+                    @Override
+                    protected void processTextPosition(TextPosition text) {
+                        positions.add(text);
+                        super.processTextPosition(text);
+                    }
+                };
+                String text = reader.getText(pdf);
+                assertTrue(text.contains(model));
+                assertTrue(text.contains(code));
+                float lastX = 0;
+                float baseline = -1;
+                for (TextPosition position : positions) {
+                    if (position.getUnicode().equals("C") && position.getXDirAdj() > 350) {
+                        baseline = position.getYDirAdj();
+                    }
+                    if (position.getXDirAdj() > 350 && baseline >= 0
+                            && Math.abs(position.getYDirAdj() - baseline) < 1) {
+                        lastX = Math.max(lastX, position.getXDirAdj() + position.getWidthDirAdj());
+                    }
+                }
+                assertTrue(baseline >= 0);
+                assertTrue(lastX < PDRectangle.A4.getWidth() - 14);
+            }
+        }
+    }
 
     @Test
     void singlePageUsesA4AlternatingBandsAndPreservesCodesAndAccents() throws Exception {

@@ -24,8 +24,8 @@ public final class EngineIndexPdf {
     private static final float WIDTH = A4.getWidth() - 2 * MARGIN;
     private static final float HEIGHT = A4.getHeight() - 2 * MARGIN;
     private static final float MIN_FONT = 7;
-    private static final float MAX_FONT = 14;
-    private static final float MULTIPAGE_FONT = 9.5f;
+    private static final float MAX_FONT = 9;
+    private static final float MULTIPAGE_FONT = 8;
     private static final float INSET = 4;
     private static final float[] WIDTHS = {0.17f, 0.25f, 0.16f, 0.14f, 0.28f};
     private static final List<String> HEADINGS = List.of(
@@ -97,13 +97,6 @@ public final class EngineIndexPdf {
                 pageRows.clear();
                 remaining = bodyHeight;
             }
-            while (row.height() > bodyHeight) {
-                int lines = (int) ((bodyHeight - padding(MULTIPAGE_FONT)) / lineHeight(MULTIPAGE_FONT));
-                pageRows.add(new PrintedRow(row.slice(0, lines, MULTIPAGE_FONT), i));
-                drawPage(document, layout.header(), pageRows);
-                pageRows.clear();
-                row = row.slice(lines, row.lineCount(), MULTIPAGE_FONT);
-            }
             pageRows.add(new PrintedRow(row, i));
             remaining -= row.height();
         }
@@ -129,7 +122,8 @@ public final class EngineIndexPdf {
         float height = header.height();
         for (EngineIndexEntry entry : entries) {
             Values values = entry.values();
-            String code = Objects.toString(values.engineCode(), "").replaceAll("(?U)\\s*\\R\\s*", " / ");
+            String code = Objects.toString(values.engineCode(), "").replaceAll("(?U)\\s*\\R\\s*", " / ")
+                    .replaceAll("(?U)\\s+", " ");
             Row row = wrapRow(List.of(values.cylinderDiameterMm().toPlainString().replace('.', ','),
                     Objects.toString(values.engineModel(), "").replaceAll("(?U)\\s+", " "),
                     Objects.toString(values.displacementCc(), ""), Objects.toString(values.valveCount(), ""), code),
@@ -145,7 +139,8 @@ public final class EngineIndexPdf {
         for (int i = 0; i < values.size(); i++) {
             PDFontMetrics font = font(heading, i);
             float maxWidth = WIDTH * WIDTHS[i] - 2 * INSET;
-            cells.add(wrap(values.get(i), font, fontSize, maxWidth));
+            cells.add(heading ? wrap(values.get(i), font, fontSize, maxWidth)
+                    : List.of(font.measure(values.get(i))));
         }
         return Row.create(cells, fontSize);
     }
@@ -213,10 +208,12 @@ public final class EngineIndexPdf {
             float baseline = top - (height - lines.size() * step) / 2 - fontSize;
             for (Line line : lines) {
                 if (!line.text().isEmpty()) {
-                    float offset = column == 1 ? INSET : (width - line.width() * fontSize) / 2;
+                    float textSize = heading || line.width() == 0 ? fontSize
+                            : Math.min(fontSize, (width - 2 * INSET) / line.width());
+                    float offset = column == 1 ? INSET : (width - line.width() * textSize) / 2;
                     content.beginText();
-                    content.setFont(font(heading, column).font, fontSize);
-                    content.newLineAtOffset(x + offset, baseline);
+                    content.setFont(font(heading, column).font, textSize);
+                    content.newLineAtOffset(x + offset, baseline + (fontSize - textSize) / 2);
                     content.showText(line.text());
                     content.endText();
                 }
@@ -300,10 +297,6 @@ public final class EngineIndexPdf {
             return new Row(cells, lines, lines * lineHeight(fontSize) + padding(fontSize));
         }
 
-        private Row slice(int start, int end, float fontSize) {
-            return create(cells.stream().map(lines ->
-                    lines.subList(Math.min(start, lines.size()), Math.min(end, lines.size()))).toList(), fontSize);
-        }
     }
 
     private record Layout(Row header, List<Row> rows, float fontSize, float height) { }
