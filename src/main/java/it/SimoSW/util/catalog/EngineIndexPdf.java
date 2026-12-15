@@ -24,8 +24,8 @@ public final class EngineIndexPdf {
     private static final float WIDTH = A4.getWidth() - 2 * MARGIN;
     private static final float HEIGHT = A4.getHeight() - 2 * MARGIN;
     private static final float MIN_FONT = 7;
-    private static final float MAX_FONT = 15;
-    private static final float MULTIPAGE_FONT = 10;
+    private static final float MAX_FONT = 14;
+    private static final float MULTIPAGE_FONT = 9.5f;
     private static final float INSET = 4;
     private static final float[] WIDTHS = {0.17f, 0.25f, 0.16f, 0.14f, 0.28f};
     private static final List<String> HEADINGS = List.of(
