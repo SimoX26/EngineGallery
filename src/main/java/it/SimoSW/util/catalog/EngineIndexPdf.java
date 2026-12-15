@@ -29,7 +29,7 @@ public final class EngineIndexPdf {
     private static final float INSET = 4;
     private static final float[] WIDTHS = {0.17f, 0.25f, 0.16f, 0.14f, 0.28f};
     private static final List<String> HEADINGS = List.of(
-            "Diametro cilindro\n(mm)", "Modello motore", "Cilindrata\n(cm³)", "Numero\nvalvole", "Codice motore");
+            "Ø (mm)", "Modello motore", "Cilindrata\n(cm³)", "Numero\nvalvole", "Codice motore");
     private static final Color HEADER = new Color(0x20354B);
     private static final Color ALTERNATE = new Color(0xEDF2F7);
 
